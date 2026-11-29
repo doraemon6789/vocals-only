@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# voxonly 启动器：找到 install.sh 建的 venv，把参数透传给 voxonly.py
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VENV="${VOXONLY_VENV:-$HOME/.venvs/sep}"
+
+if [[ ! -x "$VENV/bin/python" ]]; then
+  cat >&2 <<EOF
+[x] 还没安装（找不到 $VENV/bin/python）
+    先跑:  $HERE/install.sh
+    或指定: VOXONLY_VENV=/path/to/venv $HERE/voxonly ...
+EOF
+  exit 1
+fi
+
+exec "$VENV/bin/python" "$HERE/voxonly.py" "$@"
